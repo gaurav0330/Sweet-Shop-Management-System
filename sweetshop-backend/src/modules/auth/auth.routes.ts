@@ -1,14 +1,10 @@
 import { Router } from "express";
+import { AuthController } from "./auth.controller";
 
 const router = Router();
+const controller = new AuthController();
 
-// Empty routes for now — tests will FAIL (RED step)
-router.post("/register", (req, res) => {
-  return res.status(501).json({ message: "Not implemented" });
-});
-
-router.post("/login", (req, res) => {
-  return res.status(501).json({ message: "Not implemented" });
-});
+router.post("/register", (req, res) => controller.register(req, res));
+router.post("/login", (req, res) => controller.login(req, res));
 
 export default router;
