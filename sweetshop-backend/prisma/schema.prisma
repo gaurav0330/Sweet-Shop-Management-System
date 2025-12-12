@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String
+  role      String   @default("user") // "admin" | "user"
+  createdAt DateTime @default(now())
+  purchases PurchaseHistory[]
+}
+
+model Sweet {
+  id        Int      @id @default(autoincrement())
+  name      String
+  category  String
+  price     Float
+  quantity  Int
+  createdAt DateTime @default(now())
+  purchases PurchaseHistory[]
+}
+
+model PurchaseHistory {
+  id        Int      @id @default(autoincrement())
+  sweetId   Int
+  userId    Int
+  quantity  Int
+  createdAt DateTime @default(now())
+
+  sweet Sweet @relation(fields: [sweetId], references: [id])
+  user  User  @relation(fields: [userId], references: [id])
+}
