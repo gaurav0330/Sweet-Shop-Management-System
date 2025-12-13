@@ -1,19 +1,17 @@
 import {Router} from  "express"
+import { SweetsController } from "./sweets.controller";
+import { authenticate } from "../../middleware/auth";
+import { catchAsync } from "../../utils/catchAsync";
 
 const router = Router();
+const controller = new SweetsController();
 
-//not implemnted ==> Only Testing Purpuse
-router.post("/", (_req, res) => {
-  return res.status(501).json({ message: "Not implemented" });
-});
 
-router.get("/", (_req, res) => {
-  return res.status(501).json({ message: "Not implemented" });
-});
+router.post("/", authenticate,catchAsync(controller.create));
 
-router.get("/search", (_req, res) => {
-  return res.status(501).json({ message: "Not implemented" });
-});
+router.get("/", catchAsync(controller.getAll));
+
+router.get("/search", catchAsync(controller.search));
 
 
 export default router;

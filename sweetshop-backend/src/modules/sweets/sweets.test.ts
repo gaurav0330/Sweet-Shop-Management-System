@@ -30,7 +30,7 @@ describe("Sweeet Module testing (TDD) ",()=>{
 
     it("should Add new Sweet to it ",async ()=>{
         const res = await request(app).post("/api/sweets")
-        .set("Authorization",`Berear ${token}`)
+        .set("Authorization", `Bearer ${token}`)
         .send({
             name : "laddo",
             category : "Indian",
@@ -45,7 +45,7 @@ describe("Sweeet Module testing (TDD) ",()=>{
     });
 
     it("Should fectch all the sweets items",async()=>{
-        const res = await request(app).get("api/sweets");
+        const res = await request(app).get("/api/sweets");
         expect(res.status).toBe(200);
         expect(Array.isArray(res.body)).toBe(true);
     });
@@ -57,4 +57,8 @@ describe("Sweeet Module testing (TDD) ",()=>{
             expect(res.body.length).toBeGreaterThan(0);
     });
 
+});
+
+afterAll(async () => {
+  await prisma.$disconnect();
 });
