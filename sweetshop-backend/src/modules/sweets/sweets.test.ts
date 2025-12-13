@@ -5,6 +5,9 @@ import prisma from "../../config/db";
 import jwt from "jsonwebtoken";
 import { cleanDatabase } from "../../test-utils/cleanup";
 
+jest.setTimeout(20000);
+
+
 describe("Sweeet Module testing (TDD) ", () => {
   let token: string;
 

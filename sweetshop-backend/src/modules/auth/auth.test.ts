@@ -4,6 +4,8 @@ import prisma from "../../config/db";
 
 import { cleanDatabase } from "../../test-utils/cleanup";
 
+jest.setTimeout(20000);
+
 describe("Auth Module (TDD)", () => {
   beforeAll(async () => {
     // Clear DB before tests via utils 

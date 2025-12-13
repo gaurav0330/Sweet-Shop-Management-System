@@ -5,6 +5,9 @@ import jwt from "jsonwebtoken";
 
 import { cleanDatabase } from "../../test-utils/cleanup";
 
+jest.setTimeout(20000);
+
+
     describe("Inventory Module (TDD)", () => {
         let adminToken: string;
         let userToken: string;

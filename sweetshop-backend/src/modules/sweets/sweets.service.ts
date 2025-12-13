@@ -30,4 +30,26 @@ export class SweetService {
       },
     });
   }
+
+   async update(
+    sweetId: number,
+    data: Partial<{
+      name: string;
+      category: string;
+      price: number;
+      quantity: number;
+    }>
+  ) {
+    return prisma.sweet.update({
+      where: { id: sweetId },
+      data,
+    });
+  }
+
+  // Delete sweet
+  async delete(sweetId: number) {
+    return prisma.sweet.delete({
+      where: { id: sweetId },
+    });
+  }
 }
