@@ -2,10 +2,12 @@ import request from "supertest";
 import app from "../../app";
 import prisma from "../../config/db";
 
+import { cleanDatabase } from "../../test-utils/cleanup";
+
 describe("Auth Module (TDD)", () => {
   beforeAll(async () => {
-    // Clear DB before tests
-    await prisma.user.deleteMany();
+    // Clear DB before tests via utils 
+   await cleanDatabase();
   });
 
   it("should register a new user", async () => {

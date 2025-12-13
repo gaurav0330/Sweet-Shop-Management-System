@@ -1,14 +1,15 @@
 import { Router } from "express";
+import { InventoryController } from "./inventory.controller";
+import { authenticate } from "../../middleware/auth";
+import { catchAsync } from "../../utils/catchAsync";
 
 const router = Router();
+const controller = new InventoryController();
 
-// NOT IMPLEMENTED :- Test Only
-router.post("/:id/purchase", (_req, res) => {
-  return res.status(501).json({ message: "Not implemented" });
-});
+// Purchase sweet (authenticated users)
+router.post("/:id/purchase",authenticate,catchAsync(controller.purchase));
 
-router.post("/:id/restock", (_req, res) => {
-  return res.status(501).json({ message: "Not implemented" });
-});
+// Restock sweet (admin only)
+router.post("/:id/restock",authenticate,catchAsync(controller.restock));
 
 export default router;

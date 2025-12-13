@@ -3,14 +3,16 @@ import app from "../../app"
 import prisma from "../../config/db"
 
 import jwt from  "jsonwebtoken"
+import { cleanDatabase } from "../../test-utils/cleanup";
+
 
 describe("Sweeet Module testing (TDD) ",()=>{
 
     let token : string;
 
     beforeAll(async ()=>{
-        await prisma.sweet.deleteMany();
-        await prisma.user.deleteMany();
+        // clean db using utils avoid fk errors
+       await cleanDatabase();
 
         const user = await prisma.user.create({
                 data : {

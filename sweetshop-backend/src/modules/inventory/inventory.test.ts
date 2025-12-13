@@ -1,8 +1,9 @@
 import request from "supertest";
 import app from "../../app";
 import prisma from "../../config/db";
-
 import jwt from "jsonwebtoken";
+
+import { cleanDatabase } from "../../test-utils/cleanup";
 
     describe("Inventory Module (TDD)", () => {
         let adminToken: string;
@@ -10,9 +11,8 @@ import jwt from "jsonwebtoken";
         let sweetId: number;
 
     beforeAll(async () => {
-        await prisma.purchaseHistory.deleteMany();
-        await prisma.sweet.deleteMany();
-        await prisma.user.deleteMany();
+         
+        await cleanDatabase();
 
         const admin = await prisma.user.create({
         data: {
