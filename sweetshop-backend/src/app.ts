@@ -2,6 +2,8 @@ import express from "express";
 import dotenv from "dotenv";
 import authRoutes from "./modules/auth/auth.routes";
 import {errorHandler} from "./middleware/errorHandler"
+// Testing sweetRoutes
+import sweetsRoutes from "./modules/sweets/sweets.routes";
 
 
 dotenv.config();
@@ -13,7 +15,7 @@ app.use(express.json());
 app.get("/health", (_req, res) => res.json({ ok: true }));
 
 app.use("/api/auth", authRoutes);
-
+app.use("/api/sweets", sweetsRoutes);
 app.use(errorHandler);
 
 export default app;
