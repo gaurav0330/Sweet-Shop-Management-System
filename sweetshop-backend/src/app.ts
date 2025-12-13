@@ -5,6 +5,8 @@ import {errorHandler} from "./middleware/errorHandler"
 // Testing sweetRoutes
 import sweetsRoutes from "./modules/sweets/sweets.routes";
 
+import inventoryRoutes from "./modules/inventory/inventory.routes";
+
 
 dotenv.config();
 const app = express();
@@ -16,6 +18,9 @@ app.get("/health", (_req, res) => res.json({ ok: true }));
 
 app.use("/api/auth", authRoutes);
 app.use("/api/sweets", sweetsRoutes);
+
+app.use("/api/sweets", inventoryRoutes);
+
 app.use(errorHandler);
 
 export default app;
