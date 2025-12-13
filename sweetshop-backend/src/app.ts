@@ -1,7 +1,7 @@
 import express from "express";
 import dotenv from "dotenv";
 import authRoutes from "./modules/auth/auth.routes";
-
+import {errorHandler} from "./middleware/errorHandler"
 
 
 dotenv.config();
@@ -13,5 +13,7 @@ app.use(express.json());
 app.get("/health", (_req, res) => res.json({ ok: true }));
 
 app.use("/api/auth", authRoutes);
+
+app.use(errorHandler);
 
 export default app;
