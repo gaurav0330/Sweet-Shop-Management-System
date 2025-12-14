@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "../context/AuthContext";
+import { toast } from "@/components/ui/use-toast";
 
 const Login = () => {
   const { login } = useAuth();
@@ -12,10 +13,19 @@ const Login = () => {
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleLogin = async () => {
-    await login(username, password);
-    navigate("/");
+    try {
+      setLoading(true);
+      await login(username, password);
+      toast({ title: "Welcome back! 🍬" });
+      navigate("/");
+    } catch {
+      toast({ title: "Login failed", variant: "destructive" });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -39,9 +49,16 @@ const Login = () => {
             />
           </div>
 
-          <Button className="w-full" onClick={handleLogin}>
-            Login
+          <Button className="w-full" disabled={loading} onClick={handleLogin}>
+            {loading ? "Logging in..." : "Login"}
           </Button>
+
+          <p className="text-sm text-center text-muted-foreground">
+            Don't have an account?{" "}
+            <Link to="/register" className="text-primary underline hover:text-primary/80">
+              Register
+            </Link>
+          </p>
         </CardContent>
       </Card>
     </div>
