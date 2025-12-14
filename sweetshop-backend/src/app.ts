@@ -1,5 +1,8 @@
 import express from "express";
 import dotenv from "dotenv";
+
+import cors from "cors";
+
 import authRoutes from "./modules/auth/auth.routes";
 import {errorHandler} from "./middleware/errorHandler"
 // Testing sweetRoutes
@@ -12,6 +15,12 @@ dotenv.config();
 const app = express();
 
 app.use(express.json());
+
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+  })
+);
 
 
 app.get("/health", (_req, res) => res.json({ ok: true }));
