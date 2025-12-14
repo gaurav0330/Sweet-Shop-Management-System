@@ -4,6 +4,7 @@ type ToastType = {
   id: string;
   title: string;
   variant?: "default" | "destructive";
+  description?: string;
 };
 
 let toastCount = 0;
@@ -15,9 +16,18 @@ function notify() {
   listeners.forEach((listener) => listener(toastsState));
 }
 
-export function toast({ title, variant = "default" }: { title: string; variant?: "default" | "destructive" }) {
+export function toast({
+  title,
+  description,
+  variant = "default",
+}: {
+  title: string;
+  description?: string;
+  variant?: "default" | "destructive";
+}) {
+
   const id = `toast-${++toastCount}`;
-  toastsState = [...toastsState, { id, title, variant }];
+toastsState = [...toastsState, { id, title, description, variant }];
   notify();
 
   setTimeout(() => {

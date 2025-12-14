@@ -18,6 +18,11 @@ export function Toaster() {
           `}
         >
           <p className="text-sm font-semibold">{toast.title}</p>
+          {toast.description && (
+            <p className="text-sm text-muted-foreground mt-1">
+              {toast.description}
+            </p>
+          )}
         </div>
       ))}
     </div>
