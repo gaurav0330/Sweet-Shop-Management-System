@@ -6,34 +6,29 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "../context/AuthContext";
 import { toast } from "@/components/ui/use-toast";
-import { UserPlus, Loader2, Candy, User, Lock } from "lucide-react";
+import { LogIn, Loader2, Candy, User, Lock } from "lucide-react";
 
-const Register = () => {
-  const { register } = useAuth();
+const Login = () => {
+  const { login } = useAuth();
   const navigate = useNavigate();
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleRegister = async () => {
+  const handleLogin = async () => {
     if (!username || !password) {
       toast({ title: "Please fill in all fields", variant: "destructive" });
       return;
     }
 
-    if (password.length < 6) {
-      toast({ title: "Password must be at least 6 characters", variant: "destructive" });
-      return;
-    }
-
     try {
       setLoading(true);
-      await register(username, password);
-      toast({ title: "Account created! 🎉" });
-      navigate("/login");
+      await login(username, password);
+      toast({ title: "Welcome back! 🍬" });
+      navigate("/");
     } catch {
-      toast({ title: "Registration failed", variant: "destructive" });
+      toast({ title: "Login failed", variant: "destructive" });
     } finally {
       setLoading(false);
     }
@@ -41,22 +36,22 @@ const Register = () => {
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
     if (e.key === "Enter") {
-      handleRegister();
+      handleLogin();
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-muted to-background p-4">
-      <Card className="w-full max-w-md shadow-2xl animate-in fade-in zoom-in duration-500">
+    <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-background via-muted to-background p-4">
+      <Card className="w-full max-w-md border-border shadow-2xl animate-in fade-in zoom-in duration-500">
         <CardHeader className="text-center space-y-2">
           <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-2 animate-bounce">
             <Candy className="w-8 h-8 text-primary" />
           </div>
           <CardTitle className="text-2xl font-bold text-primary">
-            Join Sweet Shop
+            Sweet Shop Login
           </CardTitle>
           <p className="text-sm text-muted-foreground">
-            Create an account to start shopping
+            Enter your credentials to access your account
           </p>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -67,7 +62,7 @@ const Register = () => {
             </Label>
             <Input
               id="username"
-              placeholder="Choose a username"
+              placeholder="Enter your username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               onKeyPress={handleKeyPress}
@@ -84,7 +79,7 @@ const Register = () => {
             <Input
               id="password"
               type="password"
-              placeholder="Create a password (min. 6 characters)"
+              placeholder="Enter your password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               onKeyPress={handleKeyPress}
@@ -96,17 +91,17 @@ const Register = () => {
           <Button
             className="w-full gap-2 shadow-lg hover:shadow-xl transition-all"
             disabled={loading}
-            onClick={handleRegister}
+            onClick={handleLogin}
           >
             {loading ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
-                Creating account...
+                Logging in...
               </>
             ) : (
               <>
-                <UserPlus className="w-4 h-4" />
-                Create Account
+                <LogIn className="w-4 h-4" />
+                Login
               </>
             )}
           </Button>
@@ -117,17 +112,18 @@ const Register = () => {
             </div>
             <div className="relative flex justify-center text-xs uppercase">
               <span className="bg-background px-2 text-muted-foreground">
-                Already have an account?
+                New here?
               </span>
             </div>
           </div>
 
           <p className="text-sm text-center text-muted-foreground">
+            Don't have an account?{" "}
             <Link
-              to="/login"
+              to="/register"
               className="text-primary font-semibold underline hover:text-primary/80 transition-colors"
             >
-              Login instead
+              Create one now
             </Link>
           </p>
         </CardContent>
@@ -136,4 +132,4 @@ const Register = () => {
   );
 };
 
-export default Register;
+export default Login;
