@@ -16,16 +16,16 @@ const app = express();
 
 app.use(express.json());
 
+const allowedOrigins = process.env.FRONTEND_URL 
+  ? process.env.FRONTEND_URL.split(',') 
+  : ["http://localhost:5173"];
+
 app.use(
   cors({
-    origin: [
-      "http://localhost:5173",
-      "https://sweet-shop-management-system-ashen.vercel.app"
-    ],
+    origin: allowedOrigins,
     credentials: true,
   })
 );
-
 
 
 app.get("/health", (_req, res) => res.json({ ok: true }));
