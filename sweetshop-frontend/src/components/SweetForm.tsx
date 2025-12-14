@@ -12,9 +12,10 @@ type SweetFormProps = {
   };
   onSubmit: (data: any) => Promise<void>;
   submitText: string;
+  onClose?: () => void;
 };
 
-const SweetForm = ({ initialData, onSubmit, submitText }: SweetFormProps) => {
+const SweetForm = ({ initialData, onSubmit, submitText, onClose }: SweetFormProps) => {
   const [form, setForm] = useState(
     initialData || { name: "", category: "", price: 0, quantity: 0 }
   );
@@ -32,6 +33,7 @@ const SweetForm = ({ initialData, onSubmit, submitText }: SweetFormProps) => {
         price: Number(form.price),
         quantity: Number(form.quantity),
       });
+      if (onClose) onClose();
     } finally {
       setLoading(false);
     }
@@ -50,7 +52,7 @@ const SweetForm = ({ initialData, onSubmit, submitText }: SweetFormProps) => {
       </div>
 
       <div>
-        <Label>Price</Label>
+        <Label>Price (₹)</Label>
         <Input
           name="price"
           type="number"
