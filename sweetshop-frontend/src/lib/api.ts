@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:4000/api", // backend URL
+ baseURL: "https://sweet-shop-management-system-i0lt.onrender.com/api", // backend URL
 });
 
 // Attach JWT token automatically
