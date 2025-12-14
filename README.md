@@ -162,6 +162,10 @@ npm run dev
 
 ---
 ## 🤖 My AI Usage
+
+### Tools Used
+- **Claude (Anthropic)** - Primary AI development assistant
+
 ### How AI Was Used
 
 #### 1. **Backend Development**
@@ -174,7 +178,7 @@ npm run dev
 - Debugging shadcn/ui installation issues
 - TypeScript generic syntax fixes in toast components
 
-#### 4. **Code Quality**
+#### 3. **Code Quality**
 - Commit message formatting (Conventional Commits)
 - Documentation improvements
 
@@ -193,6 +197,14 @@ npm run dev
 - ✅ Debugged and fixed all production issues
 - ✅ Deployed and configured both services
 
+### 📝 Note on GitHub Contributors
+
+The "ai" contributor visible in the GitHub repository is an artifact of following transparent AI disclosure practices. I used the `Co-authored-by` convention in commit messages to credit AI assistance, which GitHub interprets as an additional contributor. 
+
+**To be clear:**
+- All code was written, reviewed, and understood by me
+- AI served as a development assistant, not a collaborator
+
 ### Reflection
 
 **Positive Impacts:**
@@ -207,9 +219,7 @@ npm run dev
 - Required strong foundational knowledge to evaluate suggestions
 
 **Key Takeaway:**  
-AI is a powerful **collaboration tool**, not a replacement. It accelerated development while I maintained full ownership, understanding, and quality control of the codebase.
-
----
+AI is a powerful **collaboration tool**, not a replacement. It accelerated development while I maintained full ownership, understanding, and quality control of the codebase.---
 
 ## 📝 API Documentation
 
